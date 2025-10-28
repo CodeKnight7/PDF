@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF Viewer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0e0f1a, #14172b);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      background: rgba(30, 41, 59, 0.8);
+      padding: 20px 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 30px;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .left-panel {
+      flex: 0 0 320px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .left-panel:hover {
+      transform: scale(1.02);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .upload-btn {
+      width: 180px;
+      height: 180px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1e293b, #334155);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .upload-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(145deg, #334155, #475569);
+    }
+
+    .upload-btn img {
+      width: 70px;
+      height: 70px;
+      opacity: 0.85;
+    }
+
+    .file-name {
+      margin-top: 18px;
+      font-size: 15px;
+      color: #94a3b8;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    #pdfFrame {
+      flex: 1;
+      height: 85vh;
+      background: #0a0f1a;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 10px 30px;
+      text-align: left;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>PDF Viewer</header>
+
+  <main>
+    <div class="left-panel">
+      <input id="fileInput" type="file" accept="application/pdf" hidden />
+      <div class="upload-btn" id="chooseBtn">
+        <img src="upload.png" alt="Upload" />
+      </div>
+      <div class="file-name" id="fileName">No file selected</div>
+    </div>
+
+    <div id="pdfFrame">
+      <p style="text-align:center;margin-top:40%;color:#64748b;font-size:15px;">Select a PDF to preview</p>
+    </div>
+  </main>
+
+  <footer>Developed by Jaiganesh, Agastya and Mahika</footer>
+
+  <script>
+    const chooseBtn = document.getElementById('chooseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const fileName = document.getElementById('fileName');
+
+    let currentUrl = null;
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || file.type !== 'application/pdf') return;
+
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = URL.createObjectURL(file);
+
+      pdfFrame.innerHTML = `<iframe src="${currentUrl}"></iframe>`;
+      fileName.textContent = file.name;
+    });
+  </script>
+</body>
+</html>
